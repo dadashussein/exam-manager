@@ -57,10 +57,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "imtahannn:build:production"
+              "buildTarget": "exam-manager:build:production"
             },
             "development": {
-              "buildTarget": "imtahannn:build:development"
+              "buildTarget": "exam-manager:build:development"
             }
           },
           "defaultConfiguration": "development"
