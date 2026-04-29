@@ -1,0 +1,126 @@
+<div class="course-manager">
+  <div class="header">
+    <h2>Dərslərin İdarə Edilməsi</h2>
+    <button type="button" class="btn-add" (click)="onAdd()">Yeni Dərs Əlavə Et</button>
+  </div>
+  
+  @if (showForm()) {
+    <form [formGroup]="courseForm" (ngSubmit)="onSubmit()" class="form-card">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="courseCode">Dərs Kodu:</label>
+          <input id="courseCode" type="text" formControlName="courseCode">
+          @if (courseForm.controls.courseCode.invalid && courseForm.controls.courseCode.touched) {
+            <div class="error">
+              @if (courseForm.controls.courseCode.errors?.['required']) {
+                <span>Dərs kodu tələb olunur.</span>
+              }
+              @if (courseForm.controls.courseCode.errors?.['exactLength']) {
+                <span>Dərs kodu tam olaraq 3 simvol olmalıdır.</span>
+              }
+            </div>
+          }
+        </div>
+        
+        <div class="form-group">
+          <label for="courseName">Dərs Adı:</label>
+          <input id="courseName" type="text" formControlName="courseName">
+          @if (courseForm.controls.courseName.invalid && courseForm.controls.courseName.touched) {
+            <div class="error">
+              @if (courseForm.controls.courseName.errors?.['required']) {
+                <span>Dərs adı tələb olunur.</span>
+              }
+              @if (courseForm.controls.courseName.errors?.['maxlength']) {
+                <span>Dərs adı 30 simvoldan çox olmamalıdır.</span>
+              }
+            </div>
+          }
+        </div>
+        
+        <div class="form-group">
+          <label for="classGrade">Sinif:</label>
+          <input id="classGrade" type="number" formControlName="classGrade">
+          @if (courseForm.controls.classGrade.invalid && courseForm.controls.classGrade.touched) {
+            <div class="error">
+              @if (courseForm.controls.classGrade.errors?.['required']) {
+                <span>Sinif tələb olunur.</span>
+              }
+              @if (courseForm.controls.classGrade.errors?.['range']) {
+                <span>Sinif 1 ilə 12 arasında olmalıdır.</span>
+              }
+            </div>
+          }
+        </div>
+        
+        <div class="form-group">
+          <label for="teacherFirstName">Müəllim Adı:</label>
+          <input id="teacherFirstName" type="text" formControlName="teacherFirstName">
+          @if (courseForm.controls.teacherFirstName.invalid && courseForm.controls.teacherFirstName.touched) {
+            <div class="error">
+              @if (courseForm.controls.teacherFirstName.errors?.['required']) {
+                <span>Müəllim adı tələb olunur.</span>
+              }
+              @if (courseForm.controls.teacherFirstName.errors?.['maxlength']) {
+                <span>Müəllim adı 20 simvoldan çox olmamalıdır.</span>
+              }
+            </div>
+          }
+        </div>
+        
+        <div class="form-group">
+          <label for="teacherLastName">Müəllim Soyadı:</label>
+          <input id="teacherLastName" type="text" formControlName="teacherLastName">
+          @if (courseForm.controls.teacherLastName.invalid && courseForm.controls.teacherLastName.touched) {
+            <div class="error">
+              @if (courseForm.controls.teacherLastName.errors?.['required']) {
+                <span>Müəllim soyadı tələb olunur.</span>
+              }
+              @if (courseForm.controls.teacherLastName.errors?.['maxlength']) {
+                <span>Müəllim soyadı 20 simvoldan çox olmamalıdır.</span>
+              }
+            </div>
+          }
+        </div>
+      </div>
+      
+      <div class="form-actions">
+        <button type="submit" class="btn-save" [disabled]="courseForm.invalid">Yadda Saxla</button>
+        <button type="button" class="btn-cancel" (click)="onCancel()">Ləğv Et</button>
+      </div>
+    </form>
+  }
+  
+  <div class="table-card">
+    @if (courses().length === 0) {
+      <p class="no-data">Dərs mövcud deyil.</p>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>Dərs Kodu</th>
+            <th>Dərs Adı</th>
+            <th>Sinif</th>
+            <th>Müəllim Adı</th>
+            <th>Müəllim Soyadı</th>
+            <th>Əməliyyatlar</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (course of courses(); track course.id) {
+            <tr>
+              <td>{{ course.courseCode }}</td>
+              <td>{{ course.courseName }}</td>
+              <td>{{ course.classGrade }}</td>
+              <td>{{ course.teacherFirstName }}</td>
+              <td>{{ course.teacherLastName }}</td>
+              <td>
+                <button type="button" class="btn-edit" (click)="onEdit(course)">Redaktə</button>
+                <button type="button" class="btn-delete" (click)="onDelete(course)">Sil</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+</div>

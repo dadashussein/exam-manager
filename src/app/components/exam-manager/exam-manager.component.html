@@ -1,0 +1,119 @@
+<div class="exam-manager">
+  <div class="header">
+    <h2>İmtahanların İdarə Edilməsi</h2>
+    <button type="button" class="btn-add" (click)="onAdd()">Yeni İmtahan Əlavə Et</button>
+  </div>
+  
+  @if (showForm()) {
+    <form [formGroup]="examForm" (ngSubmit)="onSubmit()" class="form-card">
+      @if (serverError()) {
+        <div class="server-error">
+          {{ serverError() }}
+        </div>
+      }
+      
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="courseCode">Dərs Kodu:</label>
+          <select id="courseCode" formControlName="courseCode">
+            <option value="">Dərs seçin</option>
+            @for (course of courses(); track course.id) {
+              <option [value]="course.courseCode">{{ course.courseCode }} - {{ course.courseName }}</option>
+            }
+          </select>
+          @if (examForm.controls.courseCode.invalid && examForm.controls.courseCode.touched) {
+            <div class="error">
+              @if (examForm.controls.courseCode.errors?.['required']) {
+                <span>Dərs kodu tələb olunur.</span>
+              }
+            </div>
+          }
+        </div>
+        
+        <div class="form-group">
+          <label for="studentNumber">Şagird Nömrəsi:</label>
+          <select id="studentNumber" formControlName="studentNumber">
+            <option [value]="null">Şagird seçin</option>
+            @for (student of students(); track student.id) {
+              <option [value]="student.studentNumber">{{ student.studentNumber }} - {{ student.firstName }} {{ student.lastName }}</option>
+            }
+          </select>
+          @if (examForm.controls.studentNumber.invalid && examForm.controls.studentNumber.touched) {
+            <div class="error">
+              @if (examForm.controls.studentNumber.errors?.['required']) {
+                <span>Şagird nömrəsi tələb olunur.</span>
+              }
+            </div>
+          }
+        </div>
+        
+        <div class="form-group">
+          <label for="examDate">İmtahan Tarixi:</label>
+          <input id="examDate" type="date" formControlName="examDate">
+          @if (examForm.controls.examDate.invalid && examForm.controls.examDate.touched) {
+            <div class="error">
+              @if (examForm.controls.examDate.errors?.['required']) {
+                <span>İmtahan tarixi tələb olunur.</span>
+              }
+              @if (examForm.controls.examDate.errors?.['invalidDate']) {
+                <span>İmtahan tarixi düzgün olmalıdır.</span>
+              }
+            </div>
+          }
+        </div>
+        
+        <div class="form-group">
+          <label for="grade">Qiymət:</label>
+          <input id="grade" type="number" formControlName="grade">
+          @if (examForm.controls.grade.invalid && examForm.controls.grade.touched) {
+            <div class="error">
+              @if (examForm.controls.grade.errors?.['required']) {
+                <span>Qiymət tələb olunur.</span>
+              }
+              @if (examForm.controls.grade.errors?.['range']) {
+                <span>Qiymət 0 ilə 9 arasında olmalıdır.</span>
+              }
+            </div>
+          }
+        </div>
+      </div>
+      
+      <div class="form-actions">
+        <button type="submit" class="btn-save" [disabled]="examForm.invalid">Yadda Saxla</button>
+        <button type="button" class="btn-cancel" (click)="onCancel()">Ləğv Et</button>
+      </div>
+    </form>
+  }
+  
+  <div class="table-card">
+    @if (exams().length === 0) {
+      <p class="no-data">İmtahan mövcud deyil.</p>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>Dərs</th>
+            <th>Şagird</th>
+            <th>İmtahan Tarixi</th>
+            <th>Qiymət</th>
+            <th>Əməliyyatlar</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (exam of exams(); track exam.id) {
+            <tr>
+              <td>{{ exam.courseCode }} - {{ getCourseName(exam.courseCode) }}</td>
+              <td>{{ exam.studentNumber }} - {{ getStudentName(exam.studentNumber) }}</td>
+              <td>{{ exam.examDate }}</td>
+              <td>{{ exam.grade }}</td>
+              <td>
+                <button type="button" class="btn-edit" (click)="onEdit(exam)">Redaktə</button>
+                <button type="button" class="btn-delete" (click)="onDelete(exam)">Sil</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+</div>

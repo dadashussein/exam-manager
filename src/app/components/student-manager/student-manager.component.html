@@ -1,0 +1,109 @@
+<div class="student-manager">
+  <div class="header">
+    <h2>Şagirdlərin İdarə Edilməsi</h2>
+    <button type="button" class="btn-add" (click)="onAdd()">Yeni Şagird Əlavə Et</button>
+  </div>
+  
+  @if (showForm()) {
+    <form [formGroup]="studentForm" (ngSubmit)="onSubmit()" class="form-card">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="studentNumber">Şagird Nömrəsi:</label>
+          <input id="studentNumber" type="number" formControlName="studentNumber">
+          @if (studentForm.controls.studentNumber.invalid && studentForm.controls.studentNumber.touched) {
+            <div class="error">
+              @if (studentForm.controls.studentNumber.errors?.['required']) {
+                <span>Şagird nömrəsi tələb olunur.</span>
+              }
+              @if (studentForm.controls.studentNumber.errors?.['range']) {
+                <span>Şagird nömrəsi 1 ilə 99999 arasında olmalıdır.</span>
+              }
+            </div>
+          }
+        </div>
+        
+        <div class="form-group">
+          <label for="firstName">Ad:</label>
+          <input id="firstName" type="text" formControlName="firstName">
+          @if (studentForm.controls.firstName.invalid && studentForm.controls.firstName.touched) {
+            <div class="error">
+              @if (studentForm.controls.firstName.errors?.['required']) {
+                <span>Ad tələb olunur.</span>
+              }
+              @if (studentForm.controls.firstName.errors?.['maxlength']) {
+                <span>Ad 30 simvoldan çox olmamalıdır.</span>
+              }
+            </div>
+          }
+        </div>
+        
+        <div class="form-group">
+          <label for="lastName">Soyad:</label>
+          <input id="lastName" type="text" formControlName="lastName">
+          @if (studentForm.controls.lastName.invalid && studentForm.controls.lastName.touched) {
+            <div class="error">
+              @if (studentForm.controls.lastName.errors?.['required']) {
+                <span>Soyad tələb olunur.</span>
+              }
+              @if (studentForm.controls.lastName.errors?.['maxlength']) {
+                <span>Soyad 30 simvoldan çox olmamalıdır.</span>
+              }
+            </div>
+          }
+        </div>
+        
+        <div class="form-group">
+          <label for="classGrade">Sinif:</label>
+          <input id="classGrade" type="number" formControlName="classGrade">
+          @if (studentForm.controls.classGrade.invalid && studentForm.controls.classGrade.touched) {
+            <div class="error">
+              @if (studentForm.controls.classGrade.errors?.['required']) {
+                <span>Sinif tələb olunur.</span>
+              }
+              @if (studentForm.controls.classGrade.errors?.['range']) {
+                <span>Sinif 1 ilə 12 arasında olmalıdır.</span>
+              }
+            </div>
+          }
+        </div>
+      </div>
+      
+      <div class="form-actions">
+        <button type="submit" class="btn-save" [disabled]="studentForm.invalid">Yadda Saxla</button>
+        <button type="button" class="btn-cancel" (click)="onCancel()">Ləğv Et</button>
+      </div>
+    </form>
+  }
+  
+  <div class="table-card">
+    @if (students().length === 0) {
+      <p class="no-data">Şagird mövcud deyil.</p>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>Şagird Nömrəsi</th>
+            <th>Ad</th>
+            <th>Soyad</th>
+            <th>Sinif</th>
+            <th>Əməliyyatlar</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (student of students(); track student.id) {
+            <tr>
+              <td>{{ student.studentNumber }}</td>
+              <td>{{ student.firstName }}</td>
+              <td>{{ student.lastName }}</td>
+              <td>{{ student.classGrade }}</td>
+              <td>
+                <button type="button" class="btn-edit" (click)="onEdit(student)">Redaktə</button>
+                <button type="button" class="btn-delete" (click)="onDelete(student)">Sil</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+</div>
